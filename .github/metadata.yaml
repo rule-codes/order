@@ -1,0 +1,11 @@
+description: "Reified Sendable comparators for Swift — Order.Comparator, projections, and the .order fluent property."
+topics:
+  - primitives
+  - order
+  - comparator
+  - data-structures
+  - sendable
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
