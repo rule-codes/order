@@ -12,7 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Order", targets: ["Order"]),
+        .library(name: "Order", targets: ["Order"])
     ],
     traits: [
         .trait(name: "Property", description: "Property integration"),
