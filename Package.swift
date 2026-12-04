@@ -13,9 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Order", targets: ["Order"]),
-
-        .library(name: "Order Foundation Integration", targets: ["Order Foundation Integration"]),
-        .library(name: "Order Test Support", targets: ["Order Test Support"]),
     ],
     traits: [
         .trait(name: "Property", description: "Property integration"),
@@ -51,26 +48,10 @@ let package = Package(
             path: "Sources/Order"
         ),
 
-        .target(
-            name: "Order Foundation Integration",
-            dependencies: [
-                .target(name: "Order")
-            ],
-            path: "Sources/Order Foundation Integration"
-        ),
-        .target(
-            name: "Order Test Support",
-            dependencies: [
-                .target(name: "Order"),
-                .product(name: "Property Test Support", package: "property"),
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Order Tests",
             dependencies: [
                 .target(name: "Order"),
-                .target(name: "Order Test Support"),
                 .product(name: "Property", package: "property"),
             ],
             path: "Tests/Order Tests"
@@ -79,7 +60,6 @@ let package = Package(
             name: "Order Finite Tests",
             dependencies: [
                 .target(name: "Order"),
-                .target(name: "Order Test Support"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Index", package: "index"),
