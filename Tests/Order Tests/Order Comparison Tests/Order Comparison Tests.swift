@@ -1,8 +1,6 @@
 import Order
 import Testing
 
-@testable import Order
-
 @Suite
 struct `Order Comparison Tests` {
     @Suite struct Unit {}

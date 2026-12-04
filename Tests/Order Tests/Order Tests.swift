@@ -1,8 +1,6 @@
 import Order
 import Testing
 
-@testable import Order
-
 enum `Order Tests` {}
 
 extension `Order Tests` {
