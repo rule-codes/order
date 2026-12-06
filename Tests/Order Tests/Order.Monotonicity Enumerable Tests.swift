@@ -5,12 +5,12 @@
     import Testing
 
     extension Order.Monotonicity {
-        @Suite struct Tests {
+        @Suite struct Test {
             @Suite struct Unit {}
         }
     }
 
-    extension Order.Monotonicity.Tests.Unit {
+    extension Order.Monotonicity.Test.Unit {
         @Test
         func `count is three`() {
             #expect(Order.Monotonicity.count == Cardinal(UInt(3)))

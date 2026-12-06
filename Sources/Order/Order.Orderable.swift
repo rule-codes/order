@@ -13,3 +13,10 @@ extension Order.Orderable where Self: ~Copyable {
         }
     }
 }
+
+#if Property
+    extension Order.Orderable where Self: ~Copyable {
+        @inlinable
+        public consuming func ordered() -> Property<Order, Self> { Property(consume self) }
+    }
+#endif

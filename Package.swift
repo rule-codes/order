@@ -52,21 +52,14 @@ let package = Package(
             name: "Order Tests",
             dependencies: [
                 .target(name: "Order"),
-                .product(name: "Property", package: "property"),
-            ],
-            path: "Tests/Order Tests"
-        ),
-        .testTarget(
-            name: "Order Finite Tests",
-            dependencies: [
-                .target(name: "Order"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Property", package: "property"),
                 .product(name: "Tagged", package: "tagged"),
             ],
-            path: "Tests/Order Finite Tests"
+            path: "Tests/Order Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

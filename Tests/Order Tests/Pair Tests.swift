@@ -2,7 +2,7 @@ import Order
 import Testing
 
 @Suite
-struct `Order Pair Tests` {
+struct `Pair Tests` {
     @Test
     func `Value pairs monotonicity with a payload`() {
         let value: Order.Monotonicity.Value<Int> = Pair(.increasing, 3)
