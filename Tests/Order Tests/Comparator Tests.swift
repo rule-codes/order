@@ -310,7 +310,7 @@ extension `Comparator Tests`.Unit.`Noncopyable Support` {
 }
 
 extension `Comparator Tests`.Unit.Sendability {
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Comparator is Sendable`() async {
         let comparator: Order.Comparator<Int> = .ascending
         let box = Comparer()
@@ -322,7 +322,7 @@ extension `Comparator Tests`.Unit.Sendability {
 
 #if os(macOS) || os(Linux) || os(Windows)
     extension `Comparator Tests`.`Edge Case` {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `Comparison of unordered values traps`() async {
             await #expect(processExitsWith: .failure) {
                 _ = Order.Comparison(Double.nan, 1.0)
