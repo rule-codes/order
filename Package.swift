@@ -54,10 +54,7 @@ let package = Package(
                 .target(name: "Order"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Finite", package: "finite"),
-                .product(name: "Index", package: "index"),
                 .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Property", package: "property"),
-                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Order Tests"
         ),
