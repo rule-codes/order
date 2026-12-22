@@ -23,14 +23,6 @@ extension Order.Comparison {
         case .less, .greater: self
         }
     }
-
-    @inlinable
-    public func then(with other: () -> Order.Comparison) -> Order.Comparison {
-        switch self {
-        case .equal: other()
-        case .less, .greater: self
-        }
-    }
 }
 
 extension Order.Comparison {
@@ -41,10 +33,9 @@ extension Order.Comparison {
             self = .less
         } else if lhs > rhs {
             self = .greater
-        } else if lhs == rhs {
-            self = .equal
         } else {
-            preconditionFailure("Unordered values have no Order.Comparison; use Order.Comparator.Partial")
+            precondition(lhs == rhs)
+            self = .equal
         }
     }
 }
@@ -59,12 +50,6 @@ extension Order.Comparison {
 
     @inlinable
     public var isGreater: Bool { self == .greater }
-
-    @inlinable
-    public var isLessOrEqual: Bool { self != .greater }
-
-    @inlinable
-    public var isGreaterOrEqual: Bool { self != .less }
 }
 
 extension Order.Comparison {

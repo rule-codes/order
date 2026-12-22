@@ -40,4 +40,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Order.Monotonicity` (enum)
 - `Order.Monotonicity.Value` (typealias)
 - `Order.Orderable` (protocol)
-- `Order.Projection` (struct)
