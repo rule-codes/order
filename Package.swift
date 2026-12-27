@@ -37,11 +37,11 @@ let package = Package(
         .target(
             name: "Order",
             dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Finite"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
+                .product(name: "Index", package: "index", condition: .when(traits: ["Finite"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
                 .product(name: "Pair", package: "pair"),
                 .product(name: "Property", package: "property"),
             ],
@@ -52,9 +52,9 @@ let package = Package(
             name: "Order Tests",
             dependencies: [
                 .target(name: "Order"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
             ],
             path: "Tests/Order Tests"
         ),
