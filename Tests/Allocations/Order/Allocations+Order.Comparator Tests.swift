@@ -4,10 +4,8 @@
     import Testing
 
     extension Allocations {
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let primary: Order.Comparator<Swift.Int> = .ascending
-        // WHY: never mutated after init; the count reads it so the call is not folded at compile time.
-        nonisolated(unsafe) static let secondary: Order.Comparator<Swift.Int> = .descending
+        static let primary: Order.Comparator<Swift.Int> = .ascending
+        static let secondary: Order.Comparator<Swift.Int> = .descending
 
         @Test
         func `Order.Comparator.then(_:) keeps both comparators in a closure`() {

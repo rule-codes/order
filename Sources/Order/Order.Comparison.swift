@@ -33,9 +33,20 @@ extension Order.Comparison {
             self = .less
         } else if lhs > rhs {
             self = .greater
-        } else {
-            precondition(lhs == rhs)
+        } else if lhs == rhs {
             self = .equal
+        } else {
+            self.init(unordered: lhs, rhs)
+        }
+    }
+
+    @inlinable
+    @inline(never)
+    internal init<T: Swift::Comparable & ~Copyable>(unordered lhs: borrowing T, _ rhs: borrowing T) {
+        switch (lhs == lhs, rhs == rhs) {
+        case (true, false): self = .less
+        case (false, true): self = .greater
+        case (true, true), (false, false): self = .equal
         }
     }
 }

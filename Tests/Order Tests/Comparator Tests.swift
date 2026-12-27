@@ -320,19 +320,37 @@ extension `Comparator Tests`.Unit.Sendability {
 
 }
 
-#if os(macOS) || os(Linux) || os(Windows)
-    extension `Comparator Tests`.`Edge Case` {
-        @Test(.timeLimit(.minutes(1)))
-        func `Comparison of unordered values traps`() async {
-            await #expect(processExitsWith: .failure) {
-                _ = Order.Comparison(Double.nan, 1.0)
-            }
-            await #expect(processExitsWith: .failure) {
-                _ = Order.Comparison(1.0, Double.nan)
-            }
-            await #expect(processExitsWith: .failure) {
-                _ = Order.Comparator<Double>.ascending(Double.nan, Double.nan)
+extension `Comparator Tests`.`Edge Case` {
+    @Test
+    func `A value outside its type's order ranks last and equal to its like`() {
+        for ordered in [-Double.infinity, -1, 0, 1, .infinity] {
+            #expect(Order.Comparison(ordered, Double.nan) == .less)
+            #expect(Order.Comparison(Double.nan, ordered) == .greater)
+        }
+        #expect(Order.Comparison(Double.nan, -Double.nan) == .equal)
+        #expect(Order.Comparison(-0.0, 0.0) == .equal)
+    }
+
+    @Test
+    func `Comparators order numbers with NaN among them`() {
+        let ascending: Order.Comparator<Double> = .ascending
+        let sorted = [Double.nan, 2, .infinity, .nan, 1].sorted { ascending($0, $1).isLess }
+        #expect(sorted.prefix(3) == [1, 2, .infinity])
+        #expect(sorted[3].isNaN && sorted[4].isNaN)
+        #expect(Order.Comparator<Double>.descending(.nan, 1) == .less)
+        #expect(Order.Comparator<Double>.by { $0 }(1, .nan) == .less)
+    }
+
+    @Test
+    func `Comparison is a total order over ordinary and exceptional values`() {
+        let values = [Double.nan, -.infinity, -1, -0.0, 0, 1, .infinity]
+        for a in values {
+            for b in values {
+                #expect(Order.Comparison(a, b) == Order.Comparison(b, a).reversed)
+                for c in values where Order.Comparison(a, b) == Order.Comparison(b, c) {
+                    #expect(Order.Comparison(a, c) == Order.Comparison(a, b))
+                }
             }
         }
     }
-#endif
+}
