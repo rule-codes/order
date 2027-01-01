@@ -16,8 +16,6 @@ extension `Order Tests`.`Order comparators compose projections directions and pa
     @Suite struct `No order comparator boundary cases are defined` {}
 
     @Suite struct `No order comparator integration cases are defined` {}
-
-    @Suite(.serialized) struct `No order comparator performance cases are defined` {}
 }
 
 extension `Order Tests`.`Order comparators compose projections directions and partial relations`.`Order operations preserve reversal chaining projection and capability contracts` {

@@ -15,8 +15,6 @@ extension `Order Fluent Tests`.`Fluent ordering exposes comparator based relatio
     @Suite struct `No fluent order boundary cases are defined` {}
 
     @Suite struct `No fluent order integration cases are defined` {}
-
-    @Suite(.serialized) struct `No fluent order performance cases are defined` {}
 }
 
 extension `Order Fluent Tests`.`Fluent ordering exposes comparator based relations for values`.`Fluent ordering supports explicit natural and reversed comparators` {
