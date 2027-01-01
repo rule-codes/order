@@ -1,4 +1,5 @@
 import Order
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @Suite
@@ -310,7 +311,7 @@ extension `Comparator Tests`.Unit.`Noncopyable Support` {
 }
 
 extension `Comparator Tests`.Unit.Sendability {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Comparator is Sendable`() async {
         let comparator: Order.Comparator<Int> = .ascending
         let box = Comparer()

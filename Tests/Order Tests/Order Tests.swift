@@ -1,4 +1,5 @@
 import Order
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 enum `Order Tests` {}
@@ -371,7 +372,7 @@ extension `Order Tests`.`Order comparators compose projections directions and pa
 extension `Order Tests`.`Order comparators compose projections directions and partial relations`.`Order operations preserve reversal chaining projection and capability contracts`
     .`Order directions and comparators can cross isolation boundaries`
 {
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Comparator is Sendable`() async {
         let comparator: Order.Comparator<Int> = .ascending
         let box = Comparer()
@@ -379,7 +380,7 @@ extension `Order Tests`.`Order comparators compose projections directions and pa
         #expect(result == .less)
     }
 
-    @Test(.timeLimit(.minutes(1)))
+    @Test(.hang)
     func `Direction is Sendable`() async {
         let box = Holder()
         await box.set(.descending)
