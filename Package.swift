@@ -12,7 +12,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Order", targets: ["Order"])
+        .library(name: "Order", targets: ["Order"]),
+        .library(name: "Order Test Support", targets: ["Order Test Support"]),
     ],
     traits: [
         .trait(name: "Property", description: "Property integration"),
@@ -49,10 +50,17 @@ let package = Package(
             path: "Sources/Order"
         ),
 
+        .target(
+            name: "Order Test Support",
+            dependencies: [.target(name: "Order")],
+            path: "Tests/Support"
+        ),
+
         .testTarget(
             name: "Order Tests",
             dependencies: [
                 .target(name: "Order"),
+                .target(name: "Order Test Support"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
                 .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
