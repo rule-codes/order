@@ -13,25 +13,25 @@
     extension Order.Monotonicity.Test.Unit {
         @Test
         func `count is three`() {
-            #expect(Order.Monotonicity.count == Cardinal(UInt(3)))
+            #expect(Order.Monotonicity.count == Cardinal(3))
         }
 
         @Test
         func `increasing has ordinal zero`() {
             let value = Order.Monotonicity.increasing
-            #expect(value.ordinal == Ordinal(UInt(0)))
+            #expect(value.ordinal == Ordinal(0))
         }
 
         @Test
         func `decreasing has ordinal one`() {
             let value = Order.Monotonicity.decreasing
-            #expect(value.ordinal == Ordinal(UInt(1)))
+            #expect(value.ordinal == Ordinal(1))
         }
 
         @Test
         func `constant has ordinal two`() {
             let value = Order.Monotonicity.constant
-            #expect(value.ordinal == Ordinal(UInt(2)))
+            #expect(value.ordinal == Ordinal(2))
         }
 
         @Test
